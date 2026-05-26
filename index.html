@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Seller Trusted Malaysia</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:
+linear-gradient(135deg,#12001f,#4b0082,#6a00ff);
+min-height:100vh;
+padding:30px 18px;
+overflow-x:hidden;
+color:white;
+}
+
+/* background glow */
+
+.glow1,
+.glow2{
+position:fixed;
+border-radius:50%;
+filter:blur(120px);
+opacity:0.6;
+z-index:0;
+animation:float 6s infinite alternate;
+}
+
+.glow1{
+width:300px;
+height:300px;
+background:#ff00ff;
+top:-100px;
+left:-100px;
+}
+
+.glow2{
+width:260px;
+height:260px;
+background:#00cfff;
+bottom:-80px;
+right:-80px;
+}
+
+@keyframes float{
+from{
+transform:translateY(0);
+}
+to{
+transform:translateY(40px);
+}
+}
+
+/* title */
+
+.title{
+position:relative;
+z-index:2;
+text-align:center;
+margin-bottom:30px;
+}
+
+.title h1{
+font-size:40px;
+font-weight:800;
+text-shadow:0 0 20px #bb00ff;
+}
+
+.title p{
+margin-top:10px;
+color:#d6d6d6;
+font-size:15px;
+}
+
+/* add seller box */
+
+.add-box{
+position:relative;
+z-index:2;
+
+max-width:500px;
+margin:0 auto 30px;
+
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(15px);
+
+padding:22px;
+border-radius:24px;
+
+border:1px solid rgba(255,255,255,0.15);
+}
+
+.add-box input{
+width:100%;
+padding:15px;
+margin-top:12px;
+
+border:none;
+outline:none;
+
+border-radius:14px;
+
+background:rgba(255,255,255,0.08);
+
+color:white;
+font-size:15px;
+}
+
+.add-box input::placeholder{
+color:#d0d0d0;
+}
+
+.add-btn{
+width:100%;
+padding:15px;
+margin-top:15px;
+
+border:none;
+border-radius:16px;
+
+font-size:16px;
+font-weight:700;
+color:white;
+
+cursor:pointer;
+
+background:
+linear-gradient(135deg,#00cfff,#ff00ff);
+
+box-shadow:
+0 0 20px rgba(0,207,255,0.5);
+}
+
+/* cards */
+
+.container{
+position:relative;
+z-index:2;
+
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:25px;
+
+max-width:1200px;
+margin:auto;
+}
+
+.card{
+background:rgba(255,255,255,0.08);
+
+backdrop-filter:blur(18px);
+
+border-radius:28px;
+
+padding:30px;
+
+border:1px solid rgba(255,255,255,0.15);
+
+box-shadow:
+0 0 30px rgba(255,0,255,0.2);
+
+text-align:center;
+
+animation:show 0.5s ease;
+}
+
+@keyframes show{
+from{
+opacity:0;
+transform:translateY(30px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+/* logo */
+
+.logo{
+width:90px;
+height:90px;
+
+margin:auto;
+
+border-radius:50%;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+font-size:38px;
+font-weight:800;
+
+background:
+linear-gradient(135deg,#ff00ff,#00cfff);
+
+box-shadow:
+0 0 20px #ff00ff,
+0 0 40px #00cfff;
+}
+
+/* text */
+
+.name{
+margin-top:20px;
+font-size:34px;
+font-weight:800;
+}
+
+.role{
+margin-top:10px;
+font-size:15px;
+color:#d8d8d8;
+}
+
+/* buttons */
+
+.btn{
+display:block;
+width:100%;
+
+padding:15px;
+margin-top:18px;
+
+border-radius:16px;
+
+text-decoration:none;
+font-size:16px;
+font-weight:700;
+color:white;
+
+transition:0.3s;
+}
+
+.btn:hover{
+transform:scale(1.03);
+}
+
+.owner{
+background:
+linear-gradient(135deg,#00cfff,#0088ff);
+
+box-shadow:
+0 0 20px rgba(0,207,255,0.5);
+}
+
+.reseller{
+background:
+linear-gradient(135deg,#ff00ff,#7b00ff);
+
+box-shadow:
+0 0 20px rgba(255,0,255,0.5);
+}
+
+/* info */
+
+.info{
+margin-top:24px;
+line-height:2;
+font-size:15px;
+}
+
+/* footer */
+
+.footer{
+position:relative;
+z-index:2;
+
+margin-top:40px;
+
+text-align:center;
+font-size:14px;
+color:#d0d0d0;
+}
+
+</style>
+</head>
+<body>
+
+<div class="glow1"></div>
+<div class="glow2"></div>
+
+<div class="title">
+<h1>Seller Trusted Malaysia</h1>
+<p>Premium Trusted Seller & Midman List</p>
+</div>
+
+<!-- ADD SELLER -->
+
+<div class="add-box">
+
+<input type="text" id="sellerName" placeholder="Seller Name">
+
+<input type="text" id="sellerNumber" placeholder="WhatsApp Number">
+
+<button class="add-btn" onclick="addSeller()">
+Add Seller
+</button>
+
+</div>
+
+<!-- CARDS -->
+
+<div class="container" id="sellerContainer">
+
+<!-- KIZX -->
+
+<div class="card">
+
+<div class="logo">K</div>
+
+<div class="name">Kizx Store</div>
+
+<div class="role">
+Premium Trusted Seller Malaysia
+</div>
+
+<a href="https://wa.me/601161019275" class="btn owner">
+Chat Owner
+</a>
+
+<div class="info">
+📞 601161019275
+</div>
+
+</div>
+
+<!-- DAMM -->
+
+<div class="card">
+
+<div class="logo">D</div>
+
+<div class="name">Mid Damm</div>
+
+<div class="role">
+Official Reseller Malaysia
+</div>
+
+<a href="https://wa.me/60137863853" class="btn reseller">
+Chat Reseller
+</a>
+
+<div class="info">
+📞 60137863853
+</div>
+
+</div>
+
+</div>
+
+<div class="footer">
+© 2026 Seller Trusted Malaysia
+</div>
+
+<script>
+
+function addSeller(){
+
+const name =
+document.getElementById("sellerName").value;
+
+const number =
+document.getElementById("sellerNumber").value;
+
+if(name === "" || number === ""){
+alert("Isi semua dulu");
+return;
+}
+
+const card = `
+
+<div class="card">
+
+<div class="logo">
+${name.charAt(0).toUpperCase()}
+</div>
+
+<div class="name">
+${name}
+</div>
+
+<div class="role">
+Trusted Seller Malaysia
+</div>
+
+<a href="https://wa.me/${number}"
+class="btn owner">
+Chat Seller
+</a>
+
+<div class="info">
+📞 ${number}
+</div>
+
+</div>
+
+`;
+
+document
+.getElementById("sellerContainer")
+.innerHTML += card;
+
+document.getElementById("sellerName").value = "";
+document.getElementById("sellerNumber").value = "";
+
+}
+
+</script>
+
+</body>
+  </html>
